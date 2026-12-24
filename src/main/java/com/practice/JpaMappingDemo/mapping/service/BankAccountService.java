@@ -1,9 +1,11 @@
 package com.practice.JpaMappingDemo.mapping.service;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.practice.JpaMappingDemo.mapping.entity.BankAccount;
 import com.practice.JpaMappingDemo.mapping.entity.Person;
@@ -35,6 +37,13 @@ public class BankAccountService {
 			return bankAccountRepository.save(bankAccount);
 		}
 		return null;
+	}
+	
+	
+	@Transactional
+	public List<BankAccount> fetchAllBankAccounts(String name)
+	{
+		return bankAccountRepository.findBankAccountsByName(name);
 	}
 
 	

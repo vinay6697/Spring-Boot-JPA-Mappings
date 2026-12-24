@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -13,12 +14,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.practice.JpaMappingDemo.mapping.dto.PersonDTO;
 import com.practice.JpaMappingDemo.mapping.entity.BankAccount;
 import com.practice.JpaMappingDemo.mapping.entity.Course;
 import com.practice.JpaMappingDemo.mapping.entity.Passport;
 import com.practice.JpaMappingDemo.mapping.entity.Person;
 import com.practice.JpaMappingDemo.mapping.service.BankAccountService;
 import com.practice.JpaMappingDemo.mapping.service.PersonService;
+import com.practice.JpaMappingDemo.projection.PersonNameProjection;
+import com.practice.JpaMappingDemo.projection.PersonProjection;
 
 @RestController
 @RequestMapping("/person")
@@ -181,6 +185,85 @@ public class PersonController {
 	public String checkPeson(@PathVariable String name)
 	{
 		return personService.checkPerson(name);
+	}
+	
+	@GetMapping("/getPersonByPassport/{passportNumber}")
+	public Person getPersonByPassportNumber(@PathVariable String passportNumber)
+	{
+		return personService.getPersonByPassportNumber(passportNumber);
+	}
+	
+	//get person by using the bankName
+	@GetMapping("/getPersonByBankName/{bankName}")
+	public Person getPersonByBankName(@PathVariable String bankName)
+	{
+		return personService.getPersonByBankName(bankName);
+	}
+	
+	@GetMapping("/getPersonAboveAge/{age}")
+	public List<Person> getPersonAboveAge(@PathVariable int age)
+	{
+		return personService.getPersonAboveAge(age);
+	}
+	
+	@PatchMapping("/updateAge")
+	public String updateAge(@RequestParam int age,@RequestParam int id)
+	{
+		return personService.updateAge(age, id);
+	}
+	
+	@DeleteMapping("/deleteBankAccount/{name}")
+	public String deleteBankAccount(@PathVariable String name)
+	{
+		return personService.deleteBankAccount(name);
+	}
+	
+	@GetMapping("/getPersonsByBankName/{name}")
+	public List<Person> getPersonsByBankName(@PathVariable  String name)
+	{
+		return personService.findPersonsByBankNames(name);
+	}
+	
+	@GetMapping("/getPersonWithoutBankAccount")
+	public List<Person> getPersonWithoutBankAccount()
+	{
+		return personService.findPersonsWithoutBankAccount();
+	}
+	
+	@GetMapping("/getPersonWithouCourse")
+	public List<Person> getPersonWithoutCourse()
+	{
+		return personService.findPersonsWithoutCourse();
+	}
+	
+	@GetMapping("/projection")
+	public List<PersonProjection> fetchPersonNameAndAge()
+	{
+		return personService.fetchPersonNameAndAge();
+	}
+	
+	//find the required details using the class based projection
+	@GetMapping("/personDTO")
+	public List<PersonDTO> getPersonDetails()
+	{
+		return personService.findPersonDetails();
+	}
+	
+	//dynamic projection
+	@GetMapping("/dynamic/{age}")
+	public List<PersonProjection> fetchPersonByAge(
+	        @PathVariable Integer age)
+	{
+	    return personService.fetchPersonByAge(age);
+	}
+	
+	
+	//dynamic projection
+	@GetMapping("/dynamic/names/{age}")
+	public List<PersonNameProjection> fetchPersonNamesByAge(
+	        @PathVariable Integer age)
+	{
+	    return personService.fetchPersonNamesByAge(age);
 	}
 	
 }

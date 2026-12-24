@@ -1,5 +1,7 @@
 package com.practice.JpaMappingDemo.mapping.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,6 +25,12 @@ public class BankController {
 	{
 		System.out.println(id);
 		return bankAccountService.getPersonByBankAccount(id);
+	}
+	
+	@GetMapping("/getAllAccountsByName/{name}")
+	public List<BankAccount> getBankAccountsByName(@PathVariable String name)
+	{
+		return bankAccountService.fetchAllBankAccounts(name);
 	}
 
 }

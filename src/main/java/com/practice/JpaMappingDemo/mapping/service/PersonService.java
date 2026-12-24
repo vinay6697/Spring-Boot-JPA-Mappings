@@ -12,6 +12,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.practice.JpaMappingDemo.mapping.dto.PersonDTO;
 import com.practice.JpaMappingDemo.mapping.entity.BankAccount;
 import com.practice.JpaMappingDemo.mapping.entity.Course;
 import com.practice.JpaMappingDemo.mapping.entity.Passport;
@@ -19,6 +20,8 @@ import com.practice.JpaMappingDemo.mapping.entity.Person;
 import com.practice.JpaMappingDemo.mapping.respository.CourseRepository;
 import com.practice.JpaMappingDemo.mapping.respository.PassportRepository;
 import com.practice.JpaMappingDemo.mapping.respository.PersonRepository;
+import com.practice.JpaMappingDemo.projection.PersonNameProjection;
+import com.practice.JpaMappingDemo.projection.PersonProjection;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -397,6 +400,102 @@ public class PersonService {
 			}
 			
 			return "no person found with "+name;
+		}
+		
+		//find person by passportNumber
+		@Transactional
+		public Person getPersonByPassportNumber(String passportNumber)
+		{
+			return personRepository.findByPassport_PassportNumber(passportNumber);
+		}
+		
+		//find person by bankName
+		@Transactional
+		public Person getPersonByBankName(String bankName)
+		{
+			return personRepository.findDistinctByBankAccounts_BankNameIgnoreCase(bankName);
+		}
+		
+		@Transactional
+		public List<Person> getPersonAboveAge(int age)
+		{
+			return personRepository.findPersonAboveAge(age);
+		}
+		
+		//to update the age using the query and @modifying annotation
+		@Transactional
+		public String updateAge(int age,int id)
+		{
+			int row=personRepository.updateAge(age, id);
+			if(row>0)
+				return "Age updated successfully";
+			else {
+				return "age not updated";
+			}
+		}
+		
+		
+		//to delete the bankAccount
+		@Transactional
+		public String deleteBankAccount(String name)
+		{
+			int row=personRepository.deleteByBankAccount(name);
+			if(row>0)
+				return "Bank Account with name "+name+" deleted successfully";
+			else {
+				return name+" bank not deleted";
+			}
+		}
+		
+		
+		//get persons by bankName
+		@Transactional
+		public List<Person> findPersonsByBankNames(String name)
+		{
+			return personRepository.findPersonsByBankName(name);
+		}
+		
+		//get persons who does not have bankAccount
+		@Transactional
+		public List<Person> findPersonsWithoutBankAccount()
+		{
+			return personRepository.findPersonWithoutBankAccount();
+		}
+		
+		@Transactional
+		public List<Person> findPersonsWithoutCourse()
+		{
+			return personRepository.findPeronWithoutCourse();
+		}
+		
+		@Transactional
+		public List<PersonProjection> fetchPersonNameAndAge()
+		{
+			return personRepository.fetchPersonNameAndAge();
+		}
+		
+		//to fetch the required details using Class based projection
+		@Transactional
+		public List<PersonDTO> findPersonDetails()
+		{
+			return personRepository.findPersonDetails();
+		}
+		
+		
+		//dynamic projection
+		@Transactional
+		public List<PersonProjection> fetchPersonByAge(Integer age)
+		{
+		    return personRepository.findByAge(
+		            age, PersonProjection.class);
+		}
+		
+		//dynamic projection
+		@Transactional
+		public List<PersonNameProjection> fetchPersonNamesByAge(Integer age)
+		{
+		    return personRepository.findByAge(
+		            age, PersonNameProjection.class);
 		}
 }
 
