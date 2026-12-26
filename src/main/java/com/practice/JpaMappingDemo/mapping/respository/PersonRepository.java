@@ -12,7 +12,7 @@ import org.springframework.data.repository.query.Param;
 
 import com.practice.JpaMappingDemo.mapping.dto.PersonDTO;
 import com.practice.JpaMappingDemo.mapping.entity.Person;
-import com.practice.JpaMappingDemo.projection.PersonProjection;
+import com.practice.JpaMappingDemo.mapping.projection.PersonProjection;
 
 public interface PersonRepository extends JpaRepository<Person, Integer>{
 	
@@ -76,4 +76,9 @@ public interface PersonRepository extends JpaRepository<Person, Integer>{
 	
 	//dynamic projection
 	<T> List<T> findByAge(Integer age,Class<T> type);
+	
+	//update by age
+	@Modifying(clearAutomatically = true,flushAutomatically = true)
+	@Query("UPDATE Person p SET p.age=:age WHERE p.id=:id")
+	int updateByAge(@Param("id")int id,@Param("age") int age); 
 }

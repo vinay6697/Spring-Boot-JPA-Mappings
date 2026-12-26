@@ -1,5 +1,6 @@
 package com.practice.JpaMappingDemo.mapping.controller;
 
+import java.io.IOException;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,10 +20,10 @@ import com.practice.JpaMappingDemo.mapping.entity.BankAccount;
 import com.practice.JpaMappingDemo.mapping.entity.Course;
 import com.practice.JpaMappingDemo.mapping.entity.Passport;
 import com.practice.JpaMappingDemo.mapping.entity.Person;
+import com.practice.JpaMappingDemo.mapping.projection.PersonProjection;
 import com.practice.JpaMappingDemo.mapping.service.BankAccountService;
 import com.practice.JpaMappingDemo.mapping.service.PersonService;
-import com.practice.JpaMappingDemo.projection.PersonNameProjection;
-import com.practice.JpaMappingDemo.projection.PersonProjection;
+import com.practice.JpaMappingDemo.mapping.projection.PersonNameProjection;
 
 @RestController
 @RequestMapping("/person")
@@ -264,6 +265,26 @@ public class PersonController {
 	        @PathVariable Integer age)
 	{
 	    return personService.fetchPersonNamesByAge(age);
+	}
+	
+	@PutMapping("/clearAutomatically/{id}/{age}")
+	public void testClearAutomatically(@PathVariable  int id,@PathVariable int age)
+	{
+		personService.updateByAge(id, age);
+	}
+	
+	
+	@PutMapping("/flushAutomatically")
+	public void flushAutomatically()
+	{
+		personService.testFlushAutomatically();
+	}
+	
+	//test transaction
+	@GetMapping("/testTransaction")
+	public void testTransaction() throws IOException
+	{
+		personService.testTransaction();
 	}
 	
 }

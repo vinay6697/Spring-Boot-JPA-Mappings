@@ -1,4 +1,4 @@
-package com.practice.JpaMappingDemo.projection;
+package com.practice.JpaMappingDemo.mapping.projection;
 
 public interface PersonNameProjection {
 	

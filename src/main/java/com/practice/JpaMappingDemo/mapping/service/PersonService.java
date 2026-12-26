@@ -11,17 +11,18 @@ import org.springframework.data.domain.Slice;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.interceptor.TransactionAspectSupport;
 
 import com.practice.JpaMappingDemo.mapping.dto.PersonDTO;
 import com.practice.JpaMappingDemo.mapping.entity.BankAccount;
 import com.practice.JpaMappingDemo.mapping.entity.Course;
 import com.practice.JpaMappingDemo.mapping.entity.Passport;
 import com.practice.JpaMappingDemo.mapping.entity.Person;
+import com.practice.JpaMappingDemo.mapping.projection.PersonNameProjection;
+import com.practice.JpaMappingDemo.mapping.projection.PersonProjection;
 import com.practice.JpaMappingDemo.mapping.respository.CourseRepository;
 import com.practice.JpaMappingDemo.mapping.respository.PassportRepository;
 import com.practice.JpaMappingDemo.mapping.respository.PersonRepository;
-import com.practice.JpaMappingDemo.projection.PersonNameProjection;
-import com.practice.JpaMappingDemo.projection.PersonProjection;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -496,6 +497,45 @@ public class PersonService {
 		{
 		    return personRepository.findByAge(
 		            age, PersonNameProjection.class);
+		}
+		
+		
+		//clear automatically is true
+		@Transactional
+		public void updateByAge(int id,int age)
+		{
+			Person person1=personRepository.findById(id).get();
+			System.out.println(person1.getAge());
+			
+			personRepository.updateByAge(id, age);
+			
+			Person person2=personRepository.findById(id).get();
+			System.out.println(person2.getAge());
+		}
+		
+		//flush automatically is true
+		@Transactional
+		public void testFlushAutomatically()
+		{
+			Course course=courseRepository.findById(1).orElseThrow();
+			System.out.println("Before: "+course.getDuration());
+			
+			course.setDuration(90);
+			
+			personRepository.updateByAge(1, 40);
+		}
+		
+		//test transaction management
+		@Transactional(readOnly = true)
+		public void testTransaction() 
+		{
+			Person person = personRepository.findById(1).orElseThrow();
+
+		    System.out.println("Before: " + person.getAge());
+
+		    person.setAge(65);
+
+		    System.out.println("After: " + person.getAge());
 		}
 }
 
